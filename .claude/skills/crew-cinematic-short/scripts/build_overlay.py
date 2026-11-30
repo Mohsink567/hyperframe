@@ -21,6 +21,7 @@ json.dump({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json", 
 DUR = cfg["duration"]; END = cfg.get("end"); EMO = re.compile("([←-⇿☀-➿\U0001F000-\U0001FAFF]️?)")
 def esc(s): return EMO.sub(r'<span class="emo">\1</span>', html.escape(s or ""))
 def hsize(s): n = len(s or ""); return 150 if n <= 11 else 124 if n <= 15 else 100 if n <= 20 else 82
+def tsize(s): n = len(s or ""); return "" if n <= 14 else ' style="font-size:76px"' if n <= 19 else ' style="font-size:60px"' if n <= 25 else ' style="font-size:48px"'
 def ssize(s): n = len(s or ""); return "" if n <= 26 else ' style="font-size:28px;letter-spacing:2px"' if n <= 36 else ' style="font-size:24px;letter-spacing:1px"'
 
 body, js = [], []
@@ -28,7 +29,7 @@ for i, t in enumerate(cfg.get("texts", [])):
     a, b = t["start"], t["end"]; top = 210 if t.get("pos", "top") == "top" else 760; cid = f"t{i}"
     inner = []
     if t.get("headline"): inner.append(f'<div class="hl" id="{cid}h" style="font-size:{hsize(t["headline"])}px">{esc(t["headline"])}</div>')
-    if t.get("tag"): inner.append(f'<div class="tagw"><div class="tag" id="{cid}t">{esc(t["tag"])}</div></div>')
+    if t.get("tag"): inner.append(f'<div class="tagw"><div class="tag" id="{cid}t"{tsize(t["tag"])}>{esc(t["tag"])}</div></div>')
     if t.get("sub"): inner.append(f'<div class="subw"><div class="sub" id="{cid}s"{ssize(t["sub"])}>{esc(t["sub"])}</div></div>')
     body.append(f'<div class="clip" id="{cid}" data-start="{a:.3f}" data-duration="{b - a:.3f}"><div class="card" style="top:{top}px">{"".join(inner)}</div></div>')
     if t.get("headline"): js.append(f'tl.fromTo("#{cid}h",{{y:34,opacity:0,scale:1.08}},{{y:0,opacity:1,scale:1,duration:.38,ease:"power3.out",immediateRender:false}},{a + .02:.3f});')

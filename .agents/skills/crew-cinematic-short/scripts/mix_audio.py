@@ -15,10 +15,11 @@ def load(path):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy()
 def fit(x): y = np.zeros(N, np.float32); y[:min(N, len(x))] = x[:N]; return y
-def lp(x, a): # one-pole low-pass, a in (0,1): smaller = darker
+def lp(x, a): # one-pole low-pass, a in (0,1) (scalar or per-sample array): smaller = darker
+    x = np.asarray(x, dtype=np.float64); aa = np.broadcast_to(np.asarray(a, dtype=np.float64), x.shape)
     y = np.empty_like(x); acc = 0.0
-    for i in range(len(x)): acc += a * (x[i] - acc); y[i] = acc
-    return y
+    for i in range(len(x)): acc += aa[i] * (x[i] - acc); y[i] = acc
+    return y.astype(np.float32)
 def tt(d): return np.arange(int(d * SR)) / SR
 def env(d, at=.005, rel=None, k=6):
     t = tt(d); e = np.minimum(1, t / max(at, 1e-4)); return e * np.exp(-k * t / d) if rel is None else e * np.clip((d - t) / rel, 0, 1)
