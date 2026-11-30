@@ -60,5 +60,5 @@ for at, kind, gdb in cfg.get("sfx", []):
 mix = voice + music + fx
 raw = os.path.join(proj, "mix_raw.wav")
 subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", raw], input=mix.astype(np.float32).tobytes(), check=True)
-subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), "-ac", "2", os.path.join(proj, "mix.wav")], check=True)
+subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-13.1:TP=-1.5:LRA=9", "-ar", str(SR), "-ac", "2", os.path.join(proj, "mix.wav")], check=True)
 os.remove(raw); print("mix ->", os.path.join(proj, "mix.wav"))
