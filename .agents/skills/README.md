@@ -13,6 +13,15 @@ separate namespaces, on purpose:
   projects via `npx hyperframes skills` or `npx skills add
 heygen-com/hyperframes`.
 
+## Crew cinematic short
+
+The `crew-cinematic-short` skill turns a voiceover plus AI-generated
+miniature-diorama clips into a cinematic 1080×1920 Short for Crew
+Restoration & Construction (Anton headlines, red tags, mono subs, warm
+grade, follow/phone ending). Fonts, GSAP and all scripts are inside the
+skill folder; it only needs `ffmpeg`, `python3` with `numpy`, Node and
+`npx hyperframes`.
+
 ## Weekly changelog video
 
 The `changelog-video` skill turns a weekly changelog markdown into a

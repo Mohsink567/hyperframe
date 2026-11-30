@@ -129,6 +129,7 @@ packages/studio/data/
 !.claude/skills/seam-craft
 !.claude/skills/captions-overlay
 !.claude/skills/oversized-cursor
+!.claude/skills/crew-cinematic-short
 
 .agents/*
 !.agents/skills
@@ -140,6 +141,7 @@ packages/studio/data/
 !.agents/skills/seam-craft
 !.agents/skills/captions-overlay
 !.agents/skills/oversized-cursor
+!.agents/skills/crew-cinematic-short
 skills-lock.json
 
 # Skills from other PRs (not managed here)

@@ -13,6 +13,15 @@ manifested by `.claude-plugin/`). Two separate namespaces, on purpose:
 
 > **Warning:** Never run `npx skills add ... --all` from inside a HyperFrames checkout: it selects the OpenClaw target, whose `skills/` directory is the repo's own `skills/`, and removes each existing `skills/<name>` destination before linking. A fresh clone restores tracked source, but uncommitted work under `skills/` does not recover. Run it from an empty directory or from your own project root. This happens regardless of `metadata.internal`.
 
+## Crew cinematic short
+
+The `crew-cinematic-short` skill turns a voiceover plus AI-generated
+miniature-diorama clips into a cinematic 1080×1920 Short for Crew
+Restoration & Construction (Anton headlines, red tags, mono subs, warm
+grade, follow/phone ending). Fonts, GSAP and all scripts are inside the
+skill folder; it only needs `ffmpeg`, `python3` with `numpy`, Node and
+`npx hyperframes`.
+
 ## Weekly changelog video
 
 The `changelog-video` skill turns a weekly changelog markdown into a

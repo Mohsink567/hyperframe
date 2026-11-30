@@ -1,0 +1,59 @@
+{
+  "duration": 50.0,
+  "voice": "voice.mp3",
+  "music": "",
+  "music_db": -21,
+  "handle": "@crew3r",
+  "captions": false,
+  "shots": [
+    { "start": 0.0, "clip": "clips/c01.mp4", "clip_start": 0.2, "push": 0.05 },
+    { "start": 2.5, "clip": "clips/c02.mp4" },
+    { "start": 4.3, "clip": "clips/c03.mp4", "fit": "speed" },
+    { "start": 7.5, "clip": "clips/c04.mp4" },
+    { "start": 11.2, "clip": "clips/c05.mp4", "fit": "speed" },
+    { "start": 15.6, "clip": "clips/c06.mp4" },
+    { "start": 18.7, "clip": "clips/c07.mp4", "push": 0.06 },
+    { "start": 23.7, "clip": "clips/c08.mp4", "fit": "speed" },
+    { "start": 31.4, "clip": "clips/c09.mp4" },
+    { "start": 34.6, "clip": "clips/c10.mp4", "fit": "speed" }
+  ],
+  "texts": [
+    { "start": 0.1, "end": 2.4, "headline": "WINDOW KITS", "tag": "EVERYONE'S BUYING" },
+    { "start": 2.5, "end": 4.2, "headline": "HELPS", "tag": "A LITTLE", "sub": "THERMOSTAT +0.5°" },
+    { "start": 4.3, "end": 7.4, "headline": "THE REAL LEAKS?", "flash": true },
+    {
+      "start": 7.5,
+      "end": 11.1,
+      "headline": "WARM AIR",
+      "tag": "RISES ↑",
+      "sub": "AND SLIPS OUT UP TOP"
+    },
+    { "start": 11.2, "end": 15.5, "headline": "UP TOP", "tag": "HATCH · LIGHTS · PIPES" },
+    { "start": 15.6, "end": 18.6, "headline": "COLD AIR", "tag": "PULLED IN ↓", "flash": true },
+    { "start": 18.7, "end": 23.6, "headline": "DOWN LOW", "tag": "RIM JOIST · OUTLETS · DOORS" },
+    {
+      "start": 23.7,
+      "end": 31.3,
+      "headline": "SEAL IT ALL",
+      "sub": "HATCH · DOORS · PIPES · RIM JOIST"
+    },
+    { "start": 31.4, "end": 34.5, "headline": "NOW", "tag": "THE FILM WORKS", "flash": true }
+  ],
+  "end": {
+    "start": 34.6,
+    "headline": "FOLLOW CREW",
+    "line": "FOR MORE HOME TIPS LIKE THIS",
+    "tag": "(605) 965-2727",
+    "sub": "CREW RESTORATION & CONSTRUCTION · CREW3R.COM",
+    "tagline": "WE ARE THE CREW THAT CARES ❤️"
+  },
+  "sfx": [
+    [0.05, "whoosh", -12],
+    [4.3, "hit", -14],
+    [15.6, "swoosh", -14],
+    [23.7, "riser", -16],
+    [31.4, "shimmer", -12],
+    [34.6, "whoosh", -14],
+    [35.5, "chime", -14]
+  ]
+}
