@@ -26,7 +26,17 @@ Read `references/style-guide.md` before planning and `references/shot-prompts.md
 
 Cut the script into shots of **1.5-4 s** (a new visual on every sentence, often every phrase). For each shot write one AI-video prompt from the templates in `references/shot-prompts.md`, always starting with the **World Bible** block so every clip looks like the same film. Reuse 2-4 **recurring hero props** across the video (the cutaway house, a thermostat dial, a brass scale, a frost-covered pipe) - repetition is what makes it feel designed. Give the user the prompts numbered `c01, c02...`.
 
-### 3. Timing
+### 3. Voice + timing
+
+If the read has long pauses, tighten them first (keeps natural breaths, cuts dead air):
+
+```bash
+python3 <skill>/scripts/tighten_pauses.py <project>/voice_raw.mp3 <project>/voice.wav --max 0.28 --keep 0.22
+```
+
+Then point `"voice"` in shots.json at `voice.wav`. When two takes are offered, prefer the more expressive, steadier one (higher loudness range, calmer pace) and tighten its pauses.
+
+### 3b. Timing
 
 ```bash
 python3 <skill>/scripts/align_words.py <project>/voice.mp3 <project>/script.txt <project>
@@ -36,7 +46,7 @@ Writes `words.json` and `phrases.json` (start/end of every phrase from the real 
 
 ### 4. shots.json
 
-Copy `templates/shots.example.json` to the project and fill it: `shots` (which clip covers which time), `texts` (headline / tag / sub cards with their own start/end), `end` (follow + phone card), `sfx`. Rules in `references/style-guide.md`.
+Copy `templates/shots.example.json` to the project and fill it: `shots` (which clip covers which time), `texts` (headline / tag / sub cards with their own start/end), optional `checklist` (numbered steps that build on screen), `end` (follow or call + phone card), `sfx`. Rules in `references/style-guide.md`.
 
 ### 5. Build
 
@@ -50,6 +60,10 @@ bash <skill>/scripts/composite.sh <project>                           # -> final
 ```
 
 Then make a contact sheet (`ffmpeg -i final.mp4 -vf "fps=1/1.5,scale=180:-1,tile=8x5" -frames:v 1 sheet.jpg`), look at it, fix and re-render what's wrong, then send the MP4.
+
+## Rendering without shimmer (3D / AI clips)
+
+Edge crawl, flickering fine textures and "breaking" pixels come from aliasing and moving grain. For code-rendered 3D: render at 1.5x and downscale with lanczos, give every texture mipmaps + max anisotropy, avoid thin high-frequency patterns, use soft shadows with a normal bias, and keep `"grain": 0` (the default). For AI clips: regenerate any clip with wobbling geometry instead of covering it.
 
 ## Quality bar (check before sending)
 

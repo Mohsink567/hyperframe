@@ -3,6 +3,7 @@
 usage: python3 build_overlay.py <project>/shots.json   ->  <project>/overlay/ (index.html + assets)
 shots.json keys used here:
   duration, handle ("@crew3r"), captions (false), texts [...], end {...}
+  checklist: {"start", "end", "top": 1440, "items": [{"at": t, "label": "INSULATION"}, ...]}  (numbered rows; the current one turns gold, done ones get a green tick)
   text card: {"start", "end", "headline", "tag", "sub", "pos": "top"|"mid", "flash": false,
               "count": {"from": 0, "to": 250, "fmt": "{:.0f} GAL", "field": "tag"|"headline", "dur": 0.8}}
   end card:  {"start", "headline", "line", "tag", "sub", "tagline"}
@@ -43,6 +44,18 @@ for i, t in enumerate(cfg.get("texts", [])):
         dec = int(c["fmt"].split("{:.")[1].split("f")[0]) if "{:." in c["fmt"] else 0
         pre, post = c["fmt"].split("{")[0], c["fmt"].split("}")[-1]
         js.append(f'(() => {{ const o = {{ v: {c["from"]} }}; const el = document.querySelector("{sel}"); tl.to(o, {{ v: {c["to"]}, duration: {c.get("dur", .8)}, ease: "power2.out", onUpdate: () => {{ el.textContent = {json.dumps(pre)} + o.v.toFixed({dec}) + {json.dumps(post)}; }} }}, {a + .1:.3f}); tl.call(() => {{ el.textContent = {json.dumps(pre)} + ({c["from"]}).toFixed({dec}) + {json.dumps(post)}; }}, null, {a:.3f}); }})();')
+
+chk = cfg.get("checklist")
+if chk:
+    rows = []; top = chk.get("top", 1440); items = chk["items"]; a0, a1 = chk["start"], chk["end"]
+    for k, it in enumerate(items):
+        rows.append(f'<div class="ckrow" id="ck{k}" style="top:{top + k * 74}px"><span class="ckn" id="ckn{k}">{k + 1}</span><span class="ckl" id="ckl{k}">{esc(it["label"])}</span></div>')
+        js.append(f'tl.fromTo("#ck{k}",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.3,ease:"power3.out",immediateRender:false}},{it["at"]:.3f});')
+        js.append(f'tl.set("#ckn{k}",{{backgroundColor:"#FFD23F",color:"#111"}},{it["at"]:.3f});')
+        done = items[k + 1]["at"] if k + 1 < len(items) else chk.get("last_done", a1 - .3)
+        js.append(f'tl.set("#ckn{k}",{{backgroundColor:"#15803D",color:"#fff",textContent:"✓"}},{done:.3f});tl.set("#ckl{k}",{{opacity:.62}},{done:.3f});')
+    body.append(f'<div class="clip" id="ckC" data-start="{a0:.3f}" data-duration="{a1 - a0:.3f}"><div class="ckpanel" style="top:{top - 22}px;height:{len(items) * 74 + 30}px"></div>{"".join(rows)}</div>')
+    js.append(f'tl.to("#ckC",{{opacity:0,duration:.25}},{a1 - .25:.3f});')
 
 caps = []
 if cfg.get("captions"):
@@ -97,6 +110,10 @@ page = f'''<!doctype html>
       .tag {{ font-family: 'Anton', 'Noto Color Emoji', sans-serif; font-size: 96px; line-height: 1.05; background: #D7261E; color: #fff; padding: 8px 30px 10px; text-transform: uppercase; box-shadow: 0 12px 30px rgba(0,0,0,.45); transform-origin: 50% 50%; white-space: nowrap; }}
       .sub {{ font-family: 'JBMono', 'Noto Color Emoji', monospace; font-weight: 700; font-size: 34px; letter-spacing: 4px; background: rgba(8,10,16,.72); color: #fff; padding: 8px 18px; text-transform: uppercase; white-space: nowrap; }}
       .emo {{ font-family: 'Noto Color Emoji'; }}
+      .ckpanel {{ position: absolute; left: 40px; width: 560px; border-radius: 22px; background: rgba(8,10,16,.62); }}
+      .ckrow {{ position: absolute; left: 60px; height: 62px; display: flex; align-items: center; gap: 18px; opacity: 0; }}
+      .ckn {{ width: 52px; height: 52px; border-radius: 26px; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Anton', sans-serif; font-size: 32px; }}
+      .ckl {{ font-family: 'JBMono', monospace; font-weight: 700; font-size: 34px; letter-spacing: 3px; color: #fff; text-transform: uppercase; }}
       .capl {{ position: absolute; left: 0; width: 1080px; top: 1640px; text-align: center; font-family: 'JBMono', monospace; font-weight: 700; font-size: 44px; letter-spacing: 2px; opacity: 0; text-shadow: 0 4px 14px rgba(0,0,0,.8); }}
       #handle {{ position: absolute; left: 0; width: 1080px; top: 52px; text-align: center; font-family: 'JBMono', monospace; font-weight: 700; font-size: 28px; letter-spacing: 2px; color: rgba(255,255,255,.78); text-shadow: 0 2px 8px rgba(0,0,0,.6); }}
     </style>
