@@ -71,7 +71,7 @@ Edge crawl, flickering fine textures and "breaking" pixels come from aliasing an
 python3 <skill>/scripts/flicker_check.py <project>/base.mp4      # PASS / FAIL + red heat maps of where pixels flicker
 ```
 
-If it fails, open the heat maps: stripes on a surface = z-fighting (two faces overlapping, fix the geometry), crawling edges = aliasing (supersample), sparkles = tiny particles (bigger, softer, fewer). Re-render and re-check. Never send a FAIL.
+If it fails, open the heat maps: stripes on a surface = z-fighting (two faces overlapping, fix the geometry), crawling edges = aliasing (supersample), sparkles = tiny particles (bigger, softer, fewer), a burst of red over the whole frame for a few frames = a fast camera whip with no motion blur (slow the move, or blur just those frames: `ffmpeg -i shot.mp4 -filter_complex "[0]split[a][b];[b]tmix=frames=5:weights='1 2 3 2 1'[m];[a][m]overlay=enable='between(n,F0,F1)'" ...`). Re-render and re-check. Never send a FAIL. Gate `base.mp4` (the 3D footage), not `final.mp4`: intentional flash cards and text swaps in the overlay read as flicker.
 
 ## Quality bar (check before sending)
 

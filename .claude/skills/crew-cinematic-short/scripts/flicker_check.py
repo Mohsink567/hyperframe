@@ -13,6 +13,8 @@ Typical causes and fixes for code-rendered 3D:
     decals polygonOffset.
   - crawling edges = aliasing: supersample (render 2x, lanczos down) and keep MSAA on.
   - sparkle = sub-pixel particles/sprites: make them bigger and softer, fewer and dimmer.
+  - whole-frame burst for a few frames = fast camera whip without motion blur: slow it, or tmix
+    (frames=5, weights 1 2 3 2 1) over just those frames.
   - shimmering textures = high-frequency detail at grazing angles: lower contrast, broader pattern,
     mipmaps + max anisotropy.
 """
