@@ -63,7 +63,15 @@ Then make a contact sheet (`ffmpeg -i final.mp4 -vf "fps=1/1.5,scale=180:-1,tile
 
 ## Rendering without shimmer (3D / AI clips)
 
-Edge crawl, flickering fine textures and "breaking" pixels come from aliasing and moving grain. For code-rendered 3D: render at 1.5x and downscale with lanczos, give every texture mipmaps + max anisotropy, avoid thin high-frequency patterns, use soft shadows with a normal bias, and keep `"grain": 0` (the default). For AI clips: regenerate any clip with wobbling geometry instead of covering it.
+Edge crawl, flickering fine textures and "breaking" pixels come from aliasing and moving grain. For code-rendered 3D: render at 2x and downscale with lanczos, never stack or overlap faces (offset layers along the surface normal, multi-material boxes for top/underside looks), camera near >= 0.3 with `logarithmicDepthBuffer: true`, polygonOffset on decals, give every texture mipmaps + max anisotropy, avoid thin high-frequency patterns, use soft shadows with a normal bias, and keep `"grain": 0` (the default). For AI clips: regenerate any clip with wobbling geometry instead of covering it.
+
+## Flicker gate (run before every send)
+
+```bash
+python3 <skill>/scripts/flicker_check.py <project>/base.mp4      # PASS / FAIL + red heat maps of where pixels flicker
+```
+
+If it fails, open the heat maps: stripes on a surface = z-fighting (two faces overlapping, fix the geometry), crawling edges = aliasing (supersample), sparkles = tiny particles (bigger, softer, fewer). Re-render and re-check. Never send a FAIL.
 
 ## Quality bar (check before sending)
 
